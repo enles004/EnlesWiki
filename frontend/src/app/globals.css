@@ -1,0 +1,862 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "tw-animate-css";
+
+@import "../themes/accents.css";
+@import "../themes/default.css";
+@import "../themes/claude.css";
+@import "../themes/cafein.css";
+@import "../styles/graph-tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Velour family (Recursive variable, replaces Bricolage + Instrument Serif + JetBrains Mono) ─── */
+:root {
+  --font-velour: "Recursive", system-ui, sans-serif;
+  --font-velour-mono: "Recursive", ui-monospace, monospace;
+  --sidebar: hsl(0 0% 98%);
+  --sidebar-foreground: hsl(240 5.3% 26.1%);
+  --sidebar-primary: hsl(240 5.9% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(240 4.8% 95.9%);
+  --sidebar-accent-foreground: hsl(240 5.9% 10%);
+  --sidebar-border: hsl(220 13% 91%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+.font-velour-display {
+  font-family: var(--font-velour);
+  font-variation-settings: "MONO" 0, "CASL" 0.75, "wght" 700, "slnt" 0;
+}
+.font-velour-body {
+  font-family: var(--font-velour);
+  font-variation-settings: "MONO" 0, "CASL" 0.35, "wght" 400, "slnt" 0;
+}
+.font-velour-italic {
+  font-family: var(--font-velour);
+  font-variation-settings: "MONO" 0, "CASL" 1, "wght" 400, "slnt" -15;
+}
+.font-velour-mono {
+  font-family: var(--font-velour-mono);
+  font-variation-settings: "MONO" 1, "CASL" 0, "wght" 500, "slnt" 0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted-foreground) transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: radial-gradient(circle, var(--dot-grid-color) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    background-attachment: fixed;
+  }
+
+  .dot-grid-hidden body,
+  body.dot-grid-hidden {
+    background-image: none;
+  }
+
+  .admin-dot-grid {
+    background-image: radial-gradient(circle, var(--dot-grid-color) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    background-attachment: fixed;
+  }
+
+  .dot-grid-hidden .admin-dot-grid {
+    display: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full transition-colors;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+@utility custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@utility slim-scrollbar {
+  &::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    @apply bg-primary/15 rounded-full;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/30;
+  }
+
+  scrollbar-width: thin;
+  scrollbar-color: oklch(from var(--primary) l c h / 0.15) transparent;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@utility shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(from var(--color-accent) l c h / 0.3) 0%,
+    var(--color-accent) 50%,
+    oklch(from var(--color-accent) l c h / 0.3) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+@utility glass {
+  --glass-blur: 6px;
+  --glass-refract: 1;
+
+  position: relative;
+  isolation: isolate;
+
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+
+  box-shadow:
+    0px 0px 21px -8px rgba(255, 255, 255, 0.3),
+    0 0 0 0.5px rgba(0, 0, 0, 0.03),
+    0 4px 12px rgba(0, 0, 0, 0.05),
+    0 12px 36px rgba(0, 0, 0, 0.04);
+
+  transition:
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 12px -2px rgba(255, 255, 255, 0.7);
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%,
+        rgba(255, 255, 255, 0.18) 0%,
+        transparent 60%),
+      linear-gradient(180deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        transparent 40%,
+        rgba(255, 255, 255, 0.03) 100%);
+    pointer-events: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    filter: url(#glass-distortion);
+    -webkit-filter: url(#glass-distortion);
+    isolation: isolate;
+    pointer-events: none;
+  }
+
+  &:is(.dark *) {
+    border-color: rgba(255, 255, 255, 0.06);
+    box-shadow:
+      0px 0px 21px -8px rgba(255, 255, 255, 0.05),
+      0 0 0 0.5px rgba(0, 0, 0, 0.18),
+      0 8px 24px rgba(0, 0, 0, 0.16),
+      0 20px 48px rgba(0, 0, 0, 0.1);
+
+    &::before {
+      box-shadow: inset 0 0 12px -2px rgba(255, 255, 255, 0.1);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%,
+          rgba(255, 255, 255, 0.06) 0%,
+          transparent 60%),
+        linear-gradient(180deg,
+          rgba(255, 255, 255, 0.04) 0%,
+          transparent 40%,
+          rgba(255, 255, 255, 0.005) 100%);
+    }
+  }
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow:
+      0px 0px 21px -8px rgba(255, 255, 255, 0.4),
+      0 0 0 0.5px rgba(0, 0, 0, 0.04),
+      0 8px 20px rgba(0, 0, 0, 0.07),
+      0 20px 52px rgba(0, 0, 0, 0.05);
+
+    &:is(.dark *) {
+      border-color: rgba(255, 255, 255, 0.09);
+      box-shadow:
+        0px 0px 21px -8px rgba(255, 255, 255, 0.08),
+        0 0 0 0.5px rgba(0, 0, 0, 0.22),
+        0 14px 36px rgba(0, 0, 0, 0.2),
+        0 28px 64px rgba(0, 0, 0, 0.13);
+    }
+  }
+}
+
+@utility glass-sidebar {
+  position: relative;
+  overflow: hidden;
+  background: oklch(from var(--sidebar) l c h / 0.8);
+  border: 1px solid oklch(from var(--sidebar-border) l c h / 0.8);
+  backdrop-filter: blur(8px) saturate(60%);
+  -webkit-backdrop-filter: blur(8px) saturate(60%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.04),
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    0 4px 16px -4px rgba(0, 0, 0, 0.1);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.5) 0%,
+        rgba(255, 255, 255, 0.15) 20%,
+        transparent 60%);
+    z-index: 1;
+  }
+
+  &:is(.dark *) {
+    background: oklch(from var(--sidebar) l c h / 0.65);
+    border-color: oklch(from var(--sidebar-border) l c h / 0.5);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+      inset 0 0 20px -4px rgba(0, 0, 0, 0.03),
+      0 4px 24px -4px rgba(0, 0, 0, 0.25);
+
+    &::before {
+      background: linear-gradient(180deg,
+          rgba(255, 255, 255, 0.05) 0%,
+          rgba(255, 255, 255, 0.01) 30%,
+          transparent 100%);
+    }
+  }
+}
+
+@utility glass-sidebar-panel {
+  position: relative;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  overflow: hidden;
+  /* When expanding: wait for width animation (200ms) then fade in */
+  opacity: 1;
+  transition: opacity 120ms ease 200ms;
+
+  [data-state=collapsed] & {
+    /* When collapsing: fade out immediately, no delay */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 80ms ease 0ms;
+  }
+
+  &:is(.dark *) {
+    background: rgba(255, 255, 255, 0.02);
+    border-left-color: rgba(255, 255, 255, 0.06);
+  }
+}
+
+@utility glass-sidebar-icon-active {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    inset 0 0 12px -2px rgba(255, 255, 255, 0.08),
+    0 2px 8px -2px rgba(0, 0, 0, 0.12);
+  transition: all 0.2s ease;
+
+  &:is(.dark *) {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+      inset 0 0 12px -2px rgba(255, 255, 255, 0.04),
+      0 2px 8px -2px rgba(0, 0, 0, 0.3);
+  }
+}
+
+::view-transition-old(root) {
+  animation: none !important;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: reveal-circle 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes reveal-circle {
+  from {
+    clip-path: circle(0% at var(--transition-x, 50%) var(--transition-y, 50%));
+  }
+
+  to {
+    clip-path: circle(150% at var(--transition-x, 50%) var(--transition-y, 50%));
+  }
+}
+
+/* ============================================
+   Wiki Docs — Notion-inspired "Warm Paper" aesthetic
+   ============================================ */
+
+/* -- Wiki Color Variables -- mapped to design-system theme tokens
+   so the wiki respects whichever theme is active (cafein, dracula,
+   default, solarized, github, high-contrast) and the .dark mode. */
+:root {
+  --wiki-bg: var(--background);
+  --wiki-bg-elevated: var(--card);
+  --wiki-foreground: var(--foreground);
+  --wiki-foreground-secondary: var(--muted-foreground);
+  --wiki-muted: var(--muted-foreground);
+  --wiki-border: var(--border);
+  --wiki-border-strong: color-mix(in oklab, var(--foreground) 28%, transparent);
+  --wiki-accent: var(--primary);
+  --wiki-accent-soft: color-mix(in oklab, var(--primary) 10%, transparent);
+  --wiki-accent-soft-hover: color-mix(in oklab, var(--primary) 18%, transparent);
+  --wiki-selection: color-mix(in oklab, var(--primary) 18%, transparent);
+  --wiki-code-bg: var(--muted);
+  --wiki-code-block-bg: var(--card);
+  --wiki-code-block-header: color-mix(in oklab, var(--foreground) 6%, var(--card));
+  --wiki-code-foreground: var(--foreground);
+  --wiki-callout-bg: color-mix(in oklab, var(--primary) 7%, transparent);
+  --wiki-callout-border: color-mix(in oklab, var(--primary) 28%, transparent);
+  --wiki-hr: var(--border);
+  --wiki-table-header: color-mix(in oklab, var(--foreground) 4%, var(--card));
+  --wiki-table-border: var(--border);
+}
+
+/* -- Wiki Page Base -- */
+.wiki-page {
+  background: transparent;
+  color: var(--wiki-foreground);
+  scroll-behavior: smooth;
+}
+
+.wiki-page ::selection {
+  background: var(--wiki-selection);
+}
+
+/* -- Wiki Sidebar Glass (frosted panel effect) -- */
+@utility wiki-sidebar-glass {
+  position: relative;
+  background: transparent;
+  border-right: 1px solid var(--wiki-border);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      oklch(from var(--sidebar) l c h / 0.15) 0%,
+      transparent 40%,
+      oklch(from var(--sidebar) l c h / 0.08) 100%
+    );
+    z-index: 0;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      oklch(from var(--sidebar-border) l c h / 0.3) 50%,
+      transparent 100%
+    );
+    z-index: 1;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* -- Breadcrumb Bar -- */
+.wiki-breadcrumb-bar {
+  font-size: 13px;
+}
+
+/* -- Prose Content Area -- */
+.wiki-prose {
+  max-width: 720px;
+}
+
+/* -- Headings — Swiss-Editorial typography (Bricolage Grotesque condensed) -- */
+.wiki-h1 {
+  font-family: "Recursive", system-ui, sans-serif;
+  font-variation-settings: "MONO" 0, "CASL" 0.85, "wght" 700, "slnt" 0;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--wiki-foreground);
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.wiki-h2 {
+  font-family: "Recursive", system-ui, sans-serif;
+  font-variation-settings: "MONO" 0, "CASL" 0.7, "wght" 700, "slnt" 0;
+  font-size: clamp(1.4rem, 2.6vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--wiki-foreground);
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1.5px solid color-mix(in oklab, var(--wiki-hr) 50%, transparent);
+  scroll-margin-top: 96px;
+}
+
+.wiki-h3 {
+  font-family: "Recursive", system-ui, sans-serif;
+  font-variation-settings: "MONO" 0, "CASL" 0.55, "wght" 600, "slnt" 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--wiki-foreground);
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  scroll-margin-top: 96px;
+}
+
+.wiki-h4 {
+  font-family: "Recursive", system-ui, sans-serif;
+  font-variation-settings: "MONO" 0, "CASL" 0.4, "wght" 600, "slnt" 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--wiki-foreground);
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  scroll-margin-top: 96px;
+}
+
+/* -- Paragraphs -- */
+.wiki-p {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--wiki-foreground);
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.005em;
+}
+
+.wiki-p:last-child {
+  margin-bottom: 0;
+}
+
+/* -- Links -- */
+.wiki-link {
+  color: var(--wiki-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 150ms ease;
+}
+
+.wiki-link:hover {
+  border-bottom-color: var(--wiki-accent);
+}
+
+/* -- Lists -- */
+.wiki-ul,
+.wiki-ol {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+  color: var(--wiki-foreground);
+}
+
+.wiki-ul {
+  list-style: disc;
+}
+
+.wiki-ol {
+  list-style: decimal;
+}
+
+.wiki-li {
+  margin-bottom: 0.375rem;
+  padding-left: 0.25rem;
+}
+
+.wiki-li::marker {
+  color: var(--wiki-muted);
+}
+
+/* -- Inline Code -- */
+.wiki-inline-code {
+  font-family: "JetBrains Mono", "Fira Code", var(--font-mono), monospace;
+  font-size: 0.85em;
+  font-weight: 500;
+  background: var(--wiki-code-bg);
+  color: var(--wiki-accent);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--wiki-border);
+  white-space: nowrap;
+}
+
+/* -- Code Blocks -- */
+
+/* -- Blockquote / Callout -- */
+.wiki-blockquote {
+  position: relative;
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--wiki-callout-border);
+  background: var(--wiki-callout-bg);
+  border-radius: 0 8px 8px 0;
+  font-style: normal;
+  color: var(--wiki-foreground-secondary);
+}
+
+.wiki-blockquote p {
+  margin-bottom: 0 !important;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+/* -- Horizontal Rule -- */
+.wiki-hr {
+  border: none;
+  height: 1px;
+  background: color-mix(in oklab, var(--wiki-hr) 30%, transparent);
+  margin: 1.25rem 0;
+}
+
+/* -- Tables -- */
+.wiki-table-wrap {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border-radius: 10px;
+  border: 1px solid var(--wiki-table-border);
+}
+
+.wiki-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.wiki-thead {
+  background: var(--wiki-table-header);
+}
+
+.wiki-th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  padding: 0.625rem 1rem;
+  color: var(--wiki-foreground);
+  border-bottom: 1px solid var(--wiki-table-border);
+}
+
+.wiki-td {
+  padding: 0.625rem 1rem;
+  border-top: 1px solid var(--wiki-table-border);
+  color: var(--wiki-foreground);
+}
+
+.wiki-tr:hover .wiki-td {
+  background: var(--wiki-accent-soft);
+}
+
+/* -- Images -- */
+.wiki-img-wrap {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.wiki-img {
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--wiki-border);
+}
+
+.wiki-img-caption {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--wiki-muted);
+  font-style: italic;
+}
+
+/* -- Strong / Emphasis -- */
+.wiki-strong {
+  font-weight: 600;
+  color: var(--wiki-foreground);
+}
+
+.wiki-em {
+  font-style: italic;
+  color: var(--wiki-foreground-secondary);
+}
+
+/* -- Heading Anchor Links -- */
+.wiki-h1,
+.wiki-h2,
+.wiki-h3,
+.wiki-h4 {
+  position: relative;
+}
+
+.wiki-heading-anchor {
+  position: absolute;
+  left: -1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  color: var(--wiki-muted);
+  cursor: pointer;
+  padding: 0.125rem;
+  border-radius: 4px;
+  transition: all 150ms ease;
+  border: none;
+  background: none;
+}
+
+.wiki-h2:hover .wiki-heading-anchor,
+.wiki-h3:hover .wiki-heading-anchor,
+.wiki-h4:hover .wiki-heading-anchor {
+  opacity: 0.6;
+}
+
+.wiki-heading-anchor:hover {
+  opacity: 1 !important;
+  color: var(--wiki-accent);
+  background: var(--wiki-accent-soft);
+}
+
+@media (max-width: 768px) {
+  .wiki-heading-anchor {
+    display: none;
+  }
+}
+
+/* -- Wiki Cross Links (internal wiki navigation) -- */
+.wiki-cross-link {
+  color: var(--wiki-accent);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid var(--wiki-accent-soft);
+  transition: border-color 150ms ease;
+}
+
+.wiki-cross-link:hover {
+  border-bottom-color: var(--wiki-accent);
+}
+
+/* -- Related Pages Section -- */
+.wiki-cross-links {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--wiki-hr);
+}
+
+.wiki-cross-links-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--wiki-muted);
+  margin-bottom: 1rem;
+}
+
+.wiki-cross-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .wiki-cross-links-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wiki-cross-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--wiki-border);
+  background: var(--wiki-bg-elevated);
+  color: var(--wiki-foreground);
+  text-decoration: none;
+  transition: all 150ms ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.wiki-cross-link-card:hover {
+  border-color: var(--wiki-callout-border);
+  background: var(--wiki-accent-soft);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.wiki-cross-link-card-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wiki-cross-link-card svg {
+  color: var(--wiki-muted);
+  transition: all 150ms ease;
+  flex-shrink: 0;
+}
+
+.wiki-cross-link-card:hover svg {
+  color: var(--wiki-accent);
+  transform: translateX(3px);
+}
+
+.dark {
+  --sidebar: hsl(240 5.9% 10%);
+  --sidebar-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-primary: hsl(224.3 76.3% 48%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}

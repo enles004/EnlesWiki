@@ -1,0 +1,22 @@
+create_user = "create_user"
+send_reset_email = "send_reset_email"
+send_welcome_email = "send_welcome_email"
+send_otp_email = "auth.send_otp_email"
+create_organization = "iam.create_organization"
+update_organization = "iam.update_organization"
+api_key_generated = "iam.api_key_generated"
+
+ingest_repo = "repos.ingest_repo"
+process_batch = "repos.process_batch"
+finalize_ingestion = "repos.finalize_ingestion"
+cleanup_repo = "repos.cleanup_repo"
+update_summary = "repos.update_summary"
+send_index_notification = "repos.send_index_notification"
+
+plan_wiki_docs = "wiki.plan_wiki_docs"
+generate_wiki_docs = "wiki.generate_wiki_docs"
+index_wiki_docs = "wiki.index_wiki_docs"
+regenerate_wiki_section = "wiki.regenerate_wiki_section"
+
+evaluate_answer = "learning.evaluate_answer"
+generate_correction = "learning.generate_correction"

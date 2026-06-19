@@ -1,0 +1,92 @@
+/* Graph FE design tokens — scoped under `.graph-feature`.
+   All vars now pull from the design-system theme tokens
+   (var(--background), --foreground, --card, --border, --primary, ...)
+   so the graph view follows whichever theme is active (default, cafein,
+   dracula, solarized, github, high-contrast) + .dark mode. */
+.graph-feature {
+  --graph-bg-void: var(--background);
+  --graph-bg-surface: color-mix(in oklab, var(--foreground) 4%, var(--card));
+  --graph-bg-elevated: var(--card);
+  --graph-bg-hover: color-mix(in oklab, var(--foreground) 9%, var(--card));
+  --graph-bg-solid: var(--background);
+
+  --graph-border-subtle: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --graph-border-default: var(--border);
+  --graph-border-strong: color-mix(in oklab, var(--foreground) 24%, transparent);
+
+  --graph-text-primary: var(--foreground);
+  --graph-text-secondary: var(--muted-foreground);
+  --graph-text-tertiary: color-mix(in oklab, var(--foreground) 42%, transparent);
+
+  --graph-accent-primary: var(--primary);
+  --graph-accent-highlight: var(--chart-2);
+  --graph-accent-warning: var(--chart-4);
+  --graph-accent-danger: var(--destructive);
+
+  --graph-font-base: 13px;
+  --graph-font-label: 11px;
+  --graph-font-heading: 14px;
+
+  --graph-spacing-panel: 16px;
+  --graph-spacing-gap: 12px;
+  --graph-spacing-section: 20px;
+
+  /* Soft accent halos using theme primary — kept subtle (no glow drama) */
+  --glow-purple: 0 0 0 1px color-mix(in oklab, var(--primary) 22%, transparent);
+  --glow-cyan: 0 0 0 1px color-mix(in oklab, var(--chart-2) 22%, transparent);
+  --glow-amber: 0 0 0 1px color-mix(in oklab, var(--chart-4) 22%, transparent);
+  --glow-red: 0 0 0 1px color-mix(in oklab, var(--destructive) 22%, transparent);
+}
+
+/* Editorial panel — replaces glassmorphism with a clean hairline surface */
+.graph-glass-panel {
+  background: var(--graph-bg-elevated);
+  border: 1px solid var(--graph-border-default);
+  box-shadow:
+    0 1px 0 0 color-mix(in oklab, var(--foreground) 4%, transparent),
+    0 12px 32px -16px color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+
+.graph-glass-dock {
+  background: var(--graph-bg-elevated);
+  border: 1px solid var(--graph-border-default);
+  box-shadow:
+    0 1px 0 0 color-mix(in oklab, var(--foreground) 4%, transparent),
+    0 12px 32px -16px color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+
+/* Custom thin scrollbar — theme-aware */
+.graph-feature ::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.graph-feature ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.graph-feature ::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--foreground) 12%, transparent);
+  border-radius: 99px;
+  transition: background 0.2s;
+}
+.graph-feature ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+/* Pulse-style animation — uses theme primary instead of fixed purple */
+@keyframes graph-pulse-accent {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 20%, transparent); }
+  50%      { box-shadow: 0 0 0 6px color-mix(in oklab, var(--primary) 6%, transparent); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.18); opacity: 0.85; }
+}
+
+.animate-pulse-glow {
+  animation: graph-pulse-accent 3s infinite ease-in-out;
+}
+
+.animate-heartbeat {
+  animation: heartbeat 2s infinite ease-in-out;
+}

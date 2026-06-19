@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Repository Index Notification</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;">
+    <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <h1 style="color: #333;">Repository Index {% if status == "success" %}Complete{% else %}Failed{% endif %}</h1>
+        </div>
+        <p style="color: #666; font-size: 16px; line-height: 1.5;">Hi there,</p>
+        {% if status == "success" %}
+        <p style="color: #666; font-size: 16px; line-height: 1.5;">
+            The indexing process for <strong>{{ repo_name }}</strong> has completed successfully.
+        </p>
+        <div style="text-align: center; margin: 30px 0;">
+            <div style="font-size: 16px; color: #28a745; background: #eef6ff; padding: 15px 30px; display: inline-block; border-radius: 5px;">
+                {{ details }}
+            </div>
+        </div>
+        {% else %}
+        <p style="color: #666; font-size: 16px; line-height: 1.5;">
+            The indexing process for <strong>{{ repo_name }}</strong> encountered an error.
+        </p>
+        <div style="text-align: center; margin: 30px 0;">
+            <div style="font-size: 14px; color: #dc3545; background: #fff5f5; padding: 15px 30px; display: inline-block; border-radius: 5px;">
+                {{ details }}
+            </div>
+        </div>
+        {% endif %}
+        <p style="color: #999; font-size: 14px; line-height: 1.5;">
+            Timestamp: {{ now().strftime("%Y-%m-%d %H:%M:%S UTC") }}
+        </p>
+        <div style="border-top: 1px solid #eee; margin-top: 30px; padding-top: 20px; text-align: center; font-size: 12px; color: #999;">
+            <p>&copy; 2026 EnlesWiki. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

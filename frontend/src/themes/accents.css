@@ -1,0 +1,35 @@
+:root[data-accent="blue"] { --primary: oklch(0.47 0.16 260); --primary-foreground: oklch(0.99 0 0); --ring: oklch(0.47 0.16 260); --sidebar-primary: oklch(0.47 0.16 260); }
+:root[data-accent="blue"].dark { --primary: oklch(0.62 0.19 260); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.62 0.19 260); --sidebar-primary: oklch(0.62 0.19 260); }
+
+:root[data-accent="purple"] { --primary: oklch(0.48 0.18 300); --primary-foreground: oklch(0.99 0 0); --ring: oklch(0.48 0.18 300); --sidebar-primary: oklch(0.48 0.18 300); }
+:root[data-accent="purple"].dark { --primary: oklch(0.65 0.22 300); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.65 0.22 300); --sidebar-primary: oklch(0.65 0.22 300); }
+
+:root[data-accent="green"] { --primary: oklch(0.52 0.15 155); --primary-foreground: oklch(0.99 0 0); --ring: oklch(0.52 0.15 155); --sidebar-primary: oklch(0.52 0.15 155); }
+:root[data-accent="green"].dark { --primary: oklch(0.68 0.18 155); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.68 0.18 155); --sidebar-primary: oklch(0.68 0.18 155); }
+
+:root[data-accent="orange"] { --primary: oklch(0.6 0.18 55); --primary-foreground: oklch(0.99 0 0); --ring: oklch(0.6 0.18 55); --sidebar-primary: oklch(0.6 0.18 55); }
+:root[data-accent="orange"].dark { --primary: oklch(0.72 0.2 55); --primary-foreground: oklch(0.15 0 0); --ring: oklch(0.72 0.2 55); --sidebar-primary: oklch(0.72 0.2 55); }
+
+:root[data-accent="red"] { --primary: oklch(0.52 0.2 25); --primary-foreground: oklch(0.99 0 0); --ring: oklch(0.52 0.2 25); --sidebar-primary: oklch(0.52 0.2 25); }
+:root[data-accent="red"].dark { --primary: oklch(0.68 0.22 25); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.68 0.22 25); --sidebar-primary: oklch(0.68 0.22 25); }
+
+:root[data-accent="cyan"] { --primary: oklch(0.52 0.14 200); --primary-foreground: oklch(0.99 0 0); --ring: oklch(0.52 0.14 200); --sidebar-primary: oklch(0.52 0.14 200); }
+:root[data-accent="cyan"].dark { --primary: oklch(0.68 0.16 200); --primary-foreground: oklch(0.15 0 0); --ring: oklch(0.68 0.16 200); --sidebar-primary: oklch(0.68 0.16 200); }
+
+:root[data-accent="pink"] { --primary: oklch(0.55 0.2 340); --primary-foreground: oklch(0.99 0 0); --ring: oklch(0.55 0.2 340); --sidebar-primary: oklch(0.55 0.2 340); }
+:root[data-accent="pink"].dark { --primary: oklch(0.7 0.2 340); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.7 0.2 340); --sidebar-primary: oklch(0.7 0.2 340); }
+
+:root[data-accent="yellow"] { --primary: oklch(0.7 0.16 90); --primary-foreground: oklch(0.2 0 0); --ring: oklch(0.7 0.16 90); --sidebar-primary: oklch(0.7 0.16 90); }
+:root[data-accent="yellow"].dark { --primary: oklch(0.82 0.16 90); --primary-foreground: oklch(0.2 0 0); --ring: oklch(0.82 0.16 90); --sidebar-primary: oklch(0.82 0.16 90); }
+
+:root[data-accent="indigo"] { --primary: oklch(0.45 0.18 270); --primary-foreground: oklch(0.99 0 0); --ring: oklch(0.45 0.18 270); --sidebar-primary: oklch(0.45 0.18 270); }
+:root[data-accent="indigo"].dark { --primary: oklch(0.63 0.22 270); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.63 0.22 270); --sidebar-primary: oklch(0.63 0.22 270); }
+
+:root[data-accent="teal"] { --primary: oklch(0.5 0.14 175); --primary-foreground: oklch(0.99 0 0); --ring: oklch(0.5 0.14 175); --sidebar-primary: oklch(0.5 0.14 175); }
+:root[data-accent="teal"].dark { --primary: oklch(0.68 0.16 175); --primary-foreground: oklch(0.15 0 0); --ring: oklch(0.68 0.16 175); --sidebar-primary: oklch(0.68 0.16 175); }
+
+:root[data-accent="rose"] { --primary: oklch(0.52 0.22 15); --primary-foreground: oklch(0.99 0 0); --ring: oklch(0.52 0.22 15); --sidebar-primary: oklch(0.52 0.22 15); }
+:root[data-accent="rose"].dark { --primary: oklch(0.68 0.22 15); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.68 0.22 15); --sidebar-primary: oklch(0.68 0.22 15); }
+
+:root[data-accent="emerald"] { --primary: oklch(0.52 0.16 160); --primary-foreground: oklch(0.99 0 0); --ring: oklch(0.52 0.16 160); --sidebar-primary: oklch(0.52 0.16 160); }
+:root[data-accent="emerald"].dark { --primary: oklch(0.68 0.18 160); --primary-foreground: oklch(0.98 0 0); --ring: oklch(0.68 0.18 160); --sidebar-primary: oklch(0.68 0.18 160); }
